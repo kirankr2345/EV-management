@@ -1,0 +1,661 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css"
+        integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+    <title>EV Charging stations</title>
+    <style>
+        /* Modern EV Charging Website Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+           background: linear-gradient(120deg, #f0fdf4 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* User Display Styles */
+        #userDisplay {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            margin-left: auto;
+            padding-right: 20px;
+            font-size: 0.9rem;
+        }
+
+        #userDisplay a {
+            color: #ff6b6b;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-weight: 600;
+        }
+
+        #userDisplay a:hover {
+            color: #ff5252;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s ease;
+            margin: 0 10px;
+            font-size: 1.3rem;
+        }
+
+        .nav-link:hover {
+            color: #4CAF50 !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .bg-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .bg-image:hover {
+            transform: translateY(-5px);
+        }
+
+        .mainimg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-text {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1b4332;
+            text-align: center;
+            margin: 60px 0 40px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #4CAF50;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container1 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin: 40px 0;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .image img:hover {
+            transform: scale(1.05);
+        }
+
+        .text {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .text b {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .service-card h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #45a049, #4CAF50);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px 0;
+            color: #fff;
+            text-align: center;
+            margin-top: 60px;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer .row ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer .row ul li {
+            display: inline-block;
+            margin: 0 20px;
+        }
+
+        .footer .row a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer .row a:hover {
+            color: #4CAF50;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container1 {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .hero-text {
+                padding: 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer .row ul li {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .nav-link {
+                margin: 5px 0;
+            }
+
+            .hero-section {
+                margin: 15px;
+                padding: 40px 0;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .container1, .service-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-section {
+            animation: bounceIn 1s ease-out;
+        }
+
+        .container1 .image {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .container1 .text {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        /* Enhanced Hover Effects */
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            border: 2px solid #4CAF50;
+        }
+
+        .service-card:hover img {
+            animation: pulse 1s infinite;
+        }
+
+        .btn:hover {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        .footer .row a:hover {
+            color: #4CAF50;
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .hero-text:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+            text-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+        }
+
+        .image img:hover {
+            filter: brightness(1.1) saturate(1.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Floating Animation for Hero Image */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .bg-image {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .bg-image:hover {
+            animation: none;
+        }
+            
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="http://127.0.0.1:5500/index.html" target="_blank">
+                <img src="images/logo1.png" width="100" height="100" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav mx-auto">
+                    <a class="nav-item nav-link active" href="#about">About </a>
+                    <a class="nav-item nav-link" href="#stations">Stations</a>
+                    <a class="nav-item nav-link" href="#ports">AvailablePorts</a>
+                    <a class="nav-item nav-link" href="#services">Services</a>
+                    <a class="nav-item nav-link" href="#footer">Contact-us</a>
+                </div>
+                <div id="userDisplay" style="display:none;">
+                    <span id="userNameDisplay" style="margin-right: 15px;"></span>
+                    <a href="register.html" class="nav-link" style="font-size: 1rem; margin: 0 10px;">Register</a>
+                    <a onclick="handleLogout()" class="nav-link" style="font-size: 1rem; margin: 0 10px;">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <script>
+            // Check if user is logged in, redirect to login if not
+            function checkAuthentication() {
+                const user = sessionStorage.getItem('user');
+                if (!user) {
+                    window.location.href = 'login.html';
+                } else {
+                    const userData = JSON.parse(user);
+                    document.getElementById('userDisplay').style.display = 'flex';
+                    document.getElementById('userNameDisplay').textContent = 'Welcome, ' + userData.username + '!';
+                }
+            }
+
+            function handleLogout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    sessionStorage.removeItem('user');
+                    window.location.href = 'login.html';
+                }
+            }
+
+            // Check authentication when page loads
+            window.addEventListener('load', checkAuthentication);
+        </script>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"
+        integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"
+        integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k"
+        crossorigin="anonymous"></script>
+
+
+    <br>
+    <div class="hero-section">
+        <div class="container">
+            <div class="row no-gutters align-items-center">
+                <div class="col-xl-6 col-sm-12">
+                    <div class="bg-image">
+                       <img src="images/bg.jpg" class="mainimg" alt="">
+                    </div>
+                </div>
+                <div class="col-xl-5 col-sm-12">
+                    <div class="hero-text">
+                        <p>Electric vehicles can help us reduce carbon emissions and build a more sustainable future. But as drivers, EVs provide us far more than the ability to reduce our carbon footprint.</p>
+                        <p>Electric vehicles offer a superior driving experience; instant torque and smooth handling. And let's be honest, the convenience to charge wherever you park is one you can get used to faster than your average charging session. Next to this, EVs require a lot less maintenance than conventional ICE vehicles.</p>
+                        <p>With an EV however, you can charge your vehicle pretty much everywhere: at home, at the office, at a restaurant, whilst doing your shopping, whilst parked on the street, or you can top-off your car's battery at a (no-longer aptly named) gas station.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <!-- about us -->
+    <div class="container">
+        <h2 class="container2" id="about">ABOUT US</h2>
+        <div class="container1">
+            <div class="image">
+                <img src="images/about.gif">
+            </div>
+            <div class="text">
+                <p>An EV charging station is a device that allows drivers to charge up their electric cars while they’re
+                    parked at home or work. The station has two main components: A power source and a connector. The
+                    power source converts electricity into DC current, which is then converted into AC current using
+                    inverters..</p>
+                <p>You can search for the nearest charging station from our maps api page and can use it to get navigate
+                    it to the place.</p>
+            </div>
+        </div>
+    </div>
+        <!-- our stations -->
+        <div class="container">
+            <h2 class="container2" id="stations">OUR STATIONS</h2>
+            <div class="container1">
+                <div class="text">
+                    <p><b>1. Power :</b>
+                        Low-carbon energy sources such as wind farms and photovoltaic (PV) systems turn energy from wind
+                        or light into the electricity needed to meet the needs of commercial, industrial and
+                        residential customers.</p>
+                    <p>
+                        <b>2. Business, Retail and Fleet Charging :</b>
+                        Charging whilst parked at work or during leisure activities is a convenient way to recharge.
+                    </p>
+                    <p>
+                        <b>3.Charging On-the-Go :</b>
+                        On forecourts electric fast charging services are developed for drivers who need to recharge
+                        their vehicle during their journeys.
+                    </p>
+                    <p><b>4. Home charging :</b>
+                        Charging at home is often the most convenient and cost effective way for private customers to
+                        recharge their cars, as it is where most cars are parked overnight.</p>
+                </div>
+                <div class="image">
+                    <img src="images/first.jpg">
+                </div>
+            </div>
+        </div>
+
+<!-- Ports available -->
+
+  <div class="container">
+    <h2 class="container2" id="ports">Available Charging Ports</h2>
+    <div class="container1">
+        <div class="image">
+            <img src="images/Stations available.png">
+        </div>
+        <div class="text">
+            <p>Level 1 chargers : They are easy to find and use, inexpensive, and reliable. For a single-family home, a Level 1 charger may meet drivers’ needs. Level 1 chargers charge at a rate of 4-5 miles per hour. They work best if a driver is able to plug in and let the vehicle charge overnight on a regular basis.</p>
+            <p>Since Level 1 chargers are of limited use for those who use their cars often or in apartment buildings, many consumers want a Level 2 charger, which can charge at a rate of 20-65 miles per hour. The plugs for Level 2 chargers are different from plugs for Level 1 chargers and require different cords and equipment than what comes with your new car.</p>
+            
+        </div>
+    </div>
+  </div>
+
+            <!-- our services -->
+            <div class="container">
+                <div id="our_services">
+                    <div class="container marketing">
+                        <h2 class="container2" id="services">OUR SERVICES</h2>
+                        <!-- Three columns of text below the carousel -->
+                        <div class="services-grid">
+                            <div class="service-card">
+                                <img src="images/circle1.jpg" alt="Search Stations">
+                                <h4><strong>Search stations</strong></h4>
+                                <p class="text">You can now search nearby charging stations from your current locations and can also see how many charging slots are available at that place.</p>
+                                <a class="btn" href="ev_search.html">Search Stations</a>
+                            </div>
+                            <div class="service-card">
+                                <img class="find" src="images/route1.jpg" alt="Finding Route">
+                                <h4><strong>Finding route</strong></h4>
+                                <p class="text">You can now search your destination path in the most simplest way from your current locations. This feature enables you to find the route on your finger tips.</p>
+                                <a class="btn" href="ev_routing.html">Find Route</a>
+                            </div>
+                            <div class="service-card">
+                                <img src="images/circle3.jpg" alt="Traffic Detector">
+                                <h4><strong>Traffic detector</strong></h4>
+                                <p class="text">Get the traffic detection on your way to the destination. You can get information about the traffic status here. Enjoy ride! Travel safe!</p>
+                                <a class="btn" href="traffic.html">Detect Traffic</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        <footer>
+            <div id="footer" class="footer" style="width:100% ;">
+                <div class="row">
+                    <ul>
+                        <li><a href="#about">About us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#stations">Our Stations</a></li>
+                        <li><a href="#ports">Charging Ports</a></li>
+                        <li><a href="#">Logo</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+</body>
+
+</html>

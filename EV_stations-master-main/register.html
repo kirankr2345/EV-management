@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Charging - Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1f4b83 0%, #020b11 55%, #020b11 100%);
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 30%),
+                        radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.14), transparent 28%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            z-index: 0;
+            display: none;
+            animation: bgFloat 28s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+
+        .bg-image.light {
+            display: block;
+        }
+
+        @keyframes bgFloat {
+            0% { transform: scale(1) translate(0, 0); filter: saturate(1); }
+            50% { transform: scale(1.05) translate(-10px, -8px); filter: saturate(1.05); }
+            100% { transform: scale(1.1) translate(8px, 6px); filter: saturate(1.08); }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .bg-image.light { display: none; }
+            .bg-image.dark { display: block; }
+            .container {
+                background: rgba(12, 20, 38, 0.72);
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+            .main h1 {
+                color: #f7fafc;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 400px;
+            margin: 20px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 22px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+            padding: 44px 38px;
+        }
+
+        .main {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main h1 {
+            margin-bottom: 30px;
+            color: #1b4332;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .main input {
+            width: 100%;
+            height: 40px;
+            margin: 10px 0;
+            padding: 0 10px;
+            border: none;
+            border-radius: 5px;
+            background: #f0f0f0;
+            font-size: 14px;
+        }
+
+        .main input:focus {
+            outline: none;
+            background: #fff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .main button {
+            width: 100%;
+            height: 40px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 5px;
+            background: #28a745;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .main button:hover {
+            background: #218838;
+            transform: scale(1.02);
+        }
+
+        .main button:active {
+            transform: scale(0.98);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 12px;
+            margin-top: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #007BFF;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #28a745;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .password-requirement {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <img class="bg-image light" src="images/bg1.jpg" alt="EV charging management light background">
+        <img class="bg-image dark" src="images/EV.jpg" alt="EV charging management dark background">
+        <div class="container">
+            <div class="main">
+                <h1>Register</h1>
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message"></div>
+                <div class="password-requirement">Password must be at least 6 characters</div>
+                <button onclick="handleRegister()">Register</button>
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                </div>
+                <div class="links">
+                    Already have an account? <a onclick="goToLogin()">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleRegister() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            const loading = document.getElementById('loading');
+
+            // Clear previous messages
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+            errorMsg.textContent = '';
+            successMsg.textContent = '';
+
+            // Validation
+            if (!username) {
+                errorMsg.textContent = 'Username is required';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (!email) {
+                errorMsg.textContent = 'Email is required';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMsg.textContent = 'Please enter a valid email';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (!password) {
+                errorMsg.textContent = 'Password is required';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorMsg.textContent = 'Password must be at least 6 characters';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorMsg.textContent = 'Passwords do not match';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            loading.style.display = 'block';
+
+            // Send registration request
+            fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+                if (data.success) {
+                    successMsg.textContent = 'Registration successful! Redirecting to login...';
+                    successMsg.style.display = 'block';
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                } else {
+                    errorMsg.textContent = data.message || 'Registration failed';
+                    errorMsg.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                errorMsg.textContent = 'Connection error. Please try again.';
+                errorMsg.style.display = 'block';
+                console.error('Error:', error);
+            });
+        }
+
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+
+        // Allow Enter key to register
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                handleRegister();
+            }
+        });
+    </script>
+</body>
+</html>
